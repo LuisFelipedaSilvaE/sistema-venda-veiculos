@@ -1,0 +1,35 @@
+# Diretórios de compilação
+bin/
+obj/
+
+# Arquivos de configurações locais de usuários
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDEs e Ferramentas (Visual Studio, VS Code, etc)
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Arquivos de Log
+*.log
+
+# Banco de dados local (caso utilize SQLite para testes)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Segredos locais e configurações sensíveis
+appsettings.Development.json
+appsettings.Local.json
+.env
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
