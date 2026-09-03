@@ -22,10 +22,6 @@ public class Veiculo
   [ForeignKey("marcaid")]
   public virtual Marca Marca { get; set; }
 
-  [Display(Name = "Área: ")]
-  [Required(ErrorMessage = "Área é obrigatório")]
-  public string area { get; set; }
-
   [Display(Name = "Ano: ")]
   [Required(ErrorMessage = "Ano é obrigatório")]
   public int ano { get; set; }

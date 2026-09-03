@@ -99,10 +99,6 @@ namespace SistemaVendaVeiculos.Migrations
                     b.Property<int>("ano")
                         .HasColumnType("int");
 
-                    b.Property<string>("area")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("cor")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

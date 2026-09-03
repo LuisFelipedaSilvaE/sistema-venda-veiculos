@@ -50,7 +50,7 @@ namespace SistemaVendaVeiculos.Controllers
         public IActionResult Create()
         {
             ViewData["clienteid"] = new SelectList(_context.Clientes, "id", "nome");
-            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "area");
+            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "modelo");
             return View();
         }
 
@@ -68,7 +68,7 @@ namespace SistemaVendaVeiculos.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["clienteid"] = new SelectList(_context.Clientes, "id", "nome", venda.clienteid);
-            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "area", venda.veiculoid);
+            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "modelo", venda.veiculoid);
             return View(venda);
         }
 
@@ -86,7 +86,7 @@ namespace SistemaVendaVeiculos.Controllers
                 return NotFound();
             }
             ViewData["clienteid"] = new SelectList(_context.Clientes, "id", "nome", venda.clienteid);
-            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "area", venda.veiculoid);
+            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "modelo", venda.veiculoid);
             return View(venda);
         }
 
@@ -123,7 +123,7 @@ namespace SistemaVendaVeiculos.Controllers
                 return RedirectToAction(nameof(Index));
             }
             ViewData["clienteid"] = new SelectList(_context.Clientes, "id", "nome", venda.clienteid);
-            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "area", venda.veiculoid);
+            ViewData["veiculoid"] = new SelectList(_context.Veiculos, "id", "modelo", venda.veiculoid);
             return View(venda);
         }
 

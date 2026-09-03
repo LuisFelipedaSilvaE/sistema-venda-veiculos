@@ -25,19 +25,12 @@
                         <option value="">Selecione uma marca</option>
                     </select>
                 </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label asp-for="area" class="block text-sm font-medium text-gray-700 mb-1"></label>
-                        <input asp-for="area" class="form-control" placeholder="Ex: SP" />
-                        <span asp-validation-for="area" class="text-danger"></span>
-                    </div>
+                <div class="grid grid-cols-3 gap-4">
                     <div>
                         <label asp-for="ano" class="block text-sm font-medium text-gray-700 mb-1"></label>
                         <input asp-for="ano" class="form-control" type="number" placeholder="Ex: 2024" />
                         <span asp-validation-for="ano" class="text-danger"></span>
                     </div>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label asp-for="cor" class="block text-sm font-medium text-gray-700 mb-1"></label>
                         <input asp-for="cor" class="form-control" placeholder="Ex: Branco" />

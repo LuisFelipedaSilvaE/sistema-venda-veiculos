@@ -57,7 +57,7 @@ namespace SistemaVendaVeiculos.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("id,modelo,marcaid,area,ano,cor,valor,statusVendido")] Veiculo veiculo)
+        public async Task<IActionResult> Create([Bind("id,modelo,marcaid,ano,cor,valor,statusVendido")] Veiculo veiculo)
         {
             if (ModelState.IsValid)
             {
@@ -91,7 +91,7 @@ namespace SistemaVendaVeiculos.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("id,modelo,marcaid,area,ano,cor,valor,statusVendido")] Veiculo veiculo)
+        public async Task<IActionResult> Edit(int id, [Bind("id,modelo,marcaid,ano,cor,valor,statusVendido")] Veiculo veiculo)
         {
             if (id != veiculo.id)
             {
