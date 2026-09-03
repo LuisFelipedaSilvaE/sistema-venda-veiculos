@@ -15,10 +15,8 @@ public class Cidade
   [Required(ErrorMessage = "Descrição é obrigatório")]
   public string descricao { get; set; }
 
-
   [Display(Name = "Sigla: ")]
   [Required(ErrorMessage = "Sigla é obrigatório")]
   [Length(2, 2, ErrorMessage = "Sigla deve possuir apenas 2 letras")]
   public string sigla { get; set; }
-
 }

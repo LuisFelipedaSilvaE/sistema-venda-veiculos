@@ -1,0 +1,59 @@
+@model SistemaVendaVeiculos.Models.Venda
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Venda</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="id" />
+            <div class="form-group">
+                <label asp-for="clienteid" class="control-label"></label>
+                <select asp-for="clienteid" class="form-control" asp-items="ViewBag.clienteid"></select>
+                <span asp-validation-for="clienteid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="veiculoid" class="control-label"></label>
+                <select asp-for="veiculoid" class="form-control" asp-items="ViewBag.veiculoid"></select>
+                <span asp-validation-for="veiculoid" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="dataVenda" class="control-label"></label>
+                <input asp-for="dataVenda" class="form-control" />
+                <span asp-validation-for="dataVenda" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="valorVenda" class="control-label"></label>
+                <input asp-for="valorVenda" class="form-control" />
+                <span asp-validation-for="valorVenda" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="valorComissao" class="control-label"></label>
+                <input asp-for="valorComissao" class="form-control" />
+                <span asp-validation-for="valorComissao" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="vendedor" class="control-label"></label>
+                <input asp-for="vendedor" class="form-control" />
+                <span asp-validation-for="vendedor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

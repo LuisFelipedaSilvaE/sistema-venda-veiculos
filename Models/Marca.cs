@@ -15,9 +15,7 @@ public class Marca
   [Required(ErrorMessage = "Nome é obrigatório")]
   public string nome { get; set; }
 
-
   [Display(Name = "Sigla: ")]
   [Required(ErrorMessage = "Sigla é obrigatório")]
   public string sigla { get; set; }
-
 }

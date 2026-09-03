@@ -42,5 +42,4 @@ public class Veiculo
   [Display(Name = "Situação: ")]
   [Required(ErrorMessage = "Situação é obrigatório")]
   public bool statusVendido { get; set; }
-
 }

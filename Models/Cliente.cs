@@ -15,7 +15,6 @@ public class Cliente
   [Required(ErrorMessage = "Nome é obrigatório")]
   public string nome { get; set; }
 
-
   [Display(Name = "Tipo de Pessoa: ")]
   [Required(ErrorMessage = "Tipo de Pessoa é obrigatório")]
   public string tipoPessoa { get; set; }
