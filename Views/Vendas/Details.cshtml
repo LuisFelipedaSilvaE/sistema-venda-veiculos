@@ -1,54 +1,71 @@
 @model SistemaVendaVeiculos.Models.Venda
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalhes da Venda";
 }
 
-<h1>Details</h1>
+<div class="animate-fade-in max-w-xl">
+    <div class="mb-6">
+        <h2 class="text-xl font-bold text-gray-900">Detalhes da Venda</h2>
+        <p class="text-sm text-gray-500 mt-1">Visualizar informações da venda</p>
+    </div>
 
-<div>
-    <h4>Venda</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Cliente)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Cliente.nome)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Veiculo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Veiculo.area)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.dataVenda)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.dataVenda)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.valorVenda)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.valorVenda)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.valorComissao)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.valorComissao)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.vendedor)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.vendedor)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div class="space-y-4">
+            <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">@Html.DisplayNameFor(model => model.Cliente)</p>
+                    <p class="text-gray-900 font-medium mt-0.5">@Model.Cliente.nome</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-100"></div>
+            <div class="flex items-start gap-4">
+                <div class="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">@Html.DisplayNameFor(model => model.Veiculo)</p>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800 mt-0.5">@Model.Veiculo.area</span>
+                </div>
+            </div>
+            <div class="border-t border-gray-100"></div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">@Html.DisplayNameFor(model => model.dataVenda)</p>
+                    <p class="text-gray-900 font-medium mt-0.5">@Model.dataVenda.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">@Html.DisplayNameFor(model => model.vendedor)</p>
+                    <p class="text-gray-900 font-medium mt-0.5">@Model.vendedor</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-100"></div>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">@Html.DisplayNameFor(model => model.valorVenda)</p>
+                    <p class="text-gray-900 font-medium mt-0.5 text-lg">R$ @Model.valorVenda.ToString("N2")</p>
+                </div>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-gray-500">@Html.DisplayNameFor(model => model.valorComissao)</p>
+                    <p class="text-gray-900 font-medium mt-0.5 text-lg">R$ @Model.valorComissao.ToString("N2")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 mt-8 pt-6 border-t border-gray-100">
+            <a asp-action="Edit" asp-route-id="@Model?.id"
+               class="inline-flex items-center gap-2 bg-primary-600 text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                Editar
+            </a>
+            <a asp-action="Index"
+               class="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors px-4 py-2.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                Voltar
+            </a>
+        </div>
+    </div>
 </div>

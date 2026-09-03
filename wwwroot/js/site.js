@@ -1,4 +1,8 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
-
-// Write your JavaScript code.
+﻿// Site JavaScript
+// Document ready handler
+$(document).ready(function () {
+    // Add smooth transitions to table rows
+    $('tbody tr').hover(function () {
+        $(this).css('transition', 'background-color 0.15s ease-in-out');
+    });
+});

@@ -1,18 +1,25 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using SistemaVendaVeiculos.Data;
 using SistemaVendaVeiculos.Models;
 
 namespace SistemaVendaVeiculos.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index()
+    private readonly AppDbContext _context;
+
+    public HomeController(AppDbContext context)
     {
-        return View();
+        _context = context;
     }
 
-    public IActionResult Privacy()
+    public IActionResult Index()
     {
+        ViewBag.TotalVeiculos = _context.Veiculos.Count();
+        ViewBag.TotalClientes = _context.Clientes.Count();
+        ViewBag.TotalMarcas = _context.Marcas.Count();
+        ViewBag.TotalVendas = _context.Vendas.Count();
         return View();
     }
 

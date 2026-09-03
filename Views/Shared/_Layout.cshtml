@@ -1,50 +1,149 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - SistemaVendaVeiculos</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+        (function() {
+            if (localStorage.getItem('sidebar-collapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/SistemaVendaVeiculos.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">SistemaVendaVeiculos</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+<body class="bg-gray-50 font-['Inter',sans-serif] text-gray-900 min-h-screen">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-full w-[260px] bg-primary-900 text-gray-300 z-40 flex flex-col transition-all duration-300 ease-in-out shadow-xl">
+        <!-- Logo -->
+        <div class="h-16 flex items-center justify-center border-b border-primary-800/50 px-4 flex-shrink-0">
+            <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3 overflow-hidden">
+                <div class="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-car-side text-white text-lg"></i>
                 </div>
-            </div>
+                <span class="sidebar-text font-semibold text-white text-sm whitespace-nowrap overflow-hidden">Sistema Vendas</span>
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+            <p class="sidebar-text text-[10px] font-semibold uppercase tracking-wider text-primary-400 px-3 mb-2">Menu</p>
+
+            <a asp-controller="Home" asp-action="Index"
+               class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                      @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "bg-primary-800 text-white" : "text-gray-300 hover:bg-primary-800/50 hover:text-white")">
+                <i class="fa-solid fa-gauge w-5 text-center flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap overflow-hidden">Dashboard</span>
+            </a>
+
+            <p class="sidebar-text text-[10px] font-semibold uppercase tracking-wider text-primary-400 px-3 mb-2 mt-4">Cadastros</p>
+
+            <a asp-controller="Cidades" asp-action="Index"
+               class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                      @(ViewContext.RouteData.Values["controller"]?.ToString() == "Cidades" ? "bg-primary-800 text-white" : "text-gray-300 hover:bg-primary-800/50 hover:text-white")">
+                <i class="fa-solid fa-location-dot w-5 text-center flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap overflow-hidden">Cidades</span>
+            </a>
+
+            <a asp-controller="Clientes" asp-action="Index"
+               class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                      @(ViewContext.RouteData.Values["controller"]?.ToString() == "Clientes" ? "bg-primary-800 text-white" : "text-gray-300 hover:bg-primary-800/50 hover:text-white")">
+                <i class="fa-solid fa-users w-5 text-center flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap overflow-hidden">Clientes</span>
+            </a>
+
+            <a asp-controller="Marcas" asp-action="Index"
+               class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                      @(ViewContext.RouteData.Values["controller"]?.ToString() == "Marcas" ? "bg-primary-800 text-white" : "text-gray-300 hover:bg-primary-800/50 hover:text-white")">
+                <i class="fa-solid fa-bookmark w-5 text-center flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap overflow-hidden">Marcas</span>
+            </a>
+
+            <p class="sidebar-text text-[10px] font-semibold uppercase tracking-wider text-primary-400 px-3 mb-2 mt-4">Operações</p>
+
+            <a asp-controller="Veiculos" asp-action="Index"
+               class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                      @(ViewContext.RouteData.Values["controller"]?.ToString() == "Veiculos" ? "bg-primary-800 text-white" : "text-gray-300 hover:bg-primary-800/50 hover:text-white")">
+                <i class="fa-solid fa-car w-5 text-center flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap overflow-hidden">Veículos</span>
+            </a>
+
+            <a asp-controller="Vendas" asp-action="Index"
+               class="sidebar-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors
+                      @(ViewContext.RouteData.Values["controller"]?.ToString() == "Vendas" ? "bg-primary-800 text-white" : "text-gray-300 hover:bg-primary-800/50 hover:text-white")">
+                <i class="fa-solid fa-cart-shopping w-5 text-center flex-shrink-0"></i>
+                <span class="sidebar-text whitespace-nowrap overflow-hidden">Vendas</span>
+            </a>
         </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    </aside>
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="ml-[260px] transition-all duration-300 ease-in-out min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 bg-white border-b border-gray-200 h-16 flex items-center gap-3 px-6 flex-shrink-0 shadow-sm">
+            <button id="sidebar-collapse-btn"
+                    class="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                    title="Recolher menu">
+                <i data-lucide="panel-left-close" id="icon-collapse" class="w-5 h-5"></i>
+                <i data-lucide="panel-left-open" id="icon-expand" class="w-5 h-5 hidden"></i>
+            </button>
+            <h1 class="text-lg font-semibold text-gray-800">@ViewData["Title"]</h1>
+            <div class="flex-1"></div>
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+                <i class="fa-solid fa-circle-user text-lg"></i>
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="flex-1 p-6">
             @RenderBody()
         </main>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-200 bg-white px-6 py-4 flex-shrink-0">
+            <div class="flex items-center justify-between text-sm text-gray-500">
+                <span>&copy; 2026 SistemaVendaVeiculos</span>
+            </div>
+        </footer>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - SistemaVendaVeiculos - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/sidebar.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>lucide.createIcons();</script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

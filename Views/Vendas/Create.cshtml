@@ -1,54 +1,68 @@
 @model SistemaVendaVeiculos.Models.Venda
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Nova Venda";
 }
 
-<h1>Create</h1>
+<div class="animate-fade-in max-w-xl">
+    <div class="mb-6">
+        <h2 class="text-xl font-bold text-gray-900">Nova Venda</h2>
+        <p class="text-sm text-gray-500 mt-1">Preencha os dados para registrar uma nova venda</p>
+    </div>
 
-<h4>Venda</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
         <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="clienteid" class="control-label"></label>
-                <select asp-for="clienteid" class ="form-control" asp-items="ViewBag.clienteid"></select>
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            <div class="space-y-4">
+                <div>
+                    <label asp-for="clienteid" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="clienteid" class="form-control" asp-items="ViewBag.clienteid">
+                        <option value="">Selecione um cliente</option>
+                    </select>
+                </div>
+                <div>
+                    <label asp-for="veiculoid" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <select asp-for="veiculoid" class="form-control" asp-items="ViewBag.veiculoid">
+                        <option value="">Selecione um veículo</option>
+                    </select>
+                </div>
+                <div>
+                    <label asp-for="dataVenda" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="dataVenda" class="form-control" type="date" />
+                    <span asp-validation-for="dataVenda" class="text-danger"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label asp-for="valorVenda" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                        <input asp-for="valorVenda" class="form-control" type="number" step="0.01" placeholder="0,00" />
+                        <span asp-validation-for="valorVenda" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="valorComissao" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                        <input asp-for="valorComissao" class="form-control" type="number" step="0.01" placeholder="0,00" />
+                        <span asp-validation-for="valorComissao" class="text-danger"></span>
+                    </div>
+                </div>
+                <div>
+                    <label asp-for="vendedor" class="block text-sm font-medium text-gray-700 mb-1"></label>
+                    <input asp-for="vendedor" class="form-control" placeholder="Nome do vendedor" />
+                    <span asp-validation-for="vendedor" class="text-danger"></span>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="veiculoid" class="control-label"></label>
-                <select asp-for="veiculoid" class ="form-control" asp-items="ViewBag.veiculoid"></select>
-            </div>
-            <div class="form-group">
-                <label asp-for="dataVenda" class="control-label"></label>
-                <input asp-for="dataVenda" class="form-control" />
-                <span asp-validation-for="dataVenda" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="valorVenda" class="control-label"></label>
-                <input asp-for="valorVenda" class="form-control" />
-                <span asp-validation-for="valorVenda" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="valorComissao" class="control-label"></label>
-                <input asp-for="valorComissao" class="form-control" />
-                <span asp-validation-for="valorComissao" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="vendedor" class="control-label"></label>
-                <input asp-for="vendedor" class="form-control" />
-                <span asp-validation-for="vendedor" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <div class="flex items-center gap-3 mt-6">
+                <button type="submit"
+                        class="inline-flex items-center gap-2 bg-primary-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Cadastrar
+                </button>
+                <a asp-action="Index"
+                   class="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors px-4 py-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    Voltar
+                </a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
